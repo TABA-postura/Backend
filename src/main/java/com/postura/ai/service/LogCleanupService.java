@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @Slf4j
 public class LogCleanupService {
 
-    private PostureLogRepository postureLogRepository;
+    private final PostureLogRepository postureLogRepository;
 
     @Scheduled(cron = "0 0 4 * * *")
     @Transactional
