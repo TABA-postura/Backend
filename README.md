@@ -104,7 +104,10 @@ JDK 17이 필요하며, MySQL(3307)과 Redis(6379)가 먼저 실행되어 있어
 
 ## 배포
 
-`main` 브랜치에 push하면 GitHub Actions가 Docker 이미지를 빌드해 Docker Hub에 올리고, EC2에서 새 이미지로 컨테이너를 교체합니다.
+> 현재는 서비스 운영을 종료했습니다. 아래는 운영 당시의 구성입니다.
+
+`main` 브랜치에 push하면 GitHub Actions가 Docker 이미지를 빌드해 Docker Hub에 올리고, EC2에서 새 이미지로 컨테이너를 교체했습니다.
+지금은 자동 배포를 끄고 수동 실행만 남겨 두었습니다.
 
 ## 프로젝트 구조
 
