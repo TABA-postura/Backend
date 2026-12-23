@@ -71,11 +71,6 @@ public class StatAggregationService {
         // 2. 해당 날짜에 저장된 비정상 자세 로그 조회 -> 자세 유형별 카운트 계산
         List<PostureLog> warningLogs = postureLogRepository.findAllByUserIdAndTimestampBetweenOrderByTimestampAsc(userId, start, end);
 
-        if (warningLogs.isEmpty()) {
-            log.debug("No posture logs found for user {} on {}.", userId, date);
-            return;
-        }
-
         // 3. 집계 변수 초기화
         long totalGoodTime = 0;
         long totalAnalysisSeconds = 0;
@@ -93,6 +88,12 @@ public class StatAggregationService {
 
         if (totalAnalysisSeconds == 0) {
             log.debug("Total analysis time is zero for user {} on {}. Skipping stat.", userId, date);
+            return;
+        }
+
+        // 바른 자세도 경고 자세도 없으면 사용자가 감지되지 않은 것이므로 통계를 남기지 않음
+        if (totalGoodTime == 0 && warningLogs.isEmpty()) {
+            log.debug("No detected posture for user {} on {}. Skipping stat.", userId, date);
             return;
         }
 

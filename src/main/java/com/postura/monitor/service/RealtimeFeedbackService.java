@@ -24,9 +24,9 @@ public class RealtimeFeedbackService {
     // List 직렬화/역직렬화를 위한 구분자
     private static final String STATE_DELIMITER = ",";
 
-    // 캐시 만료 시간 (예: 10분, 사용자가 오랫동안 모니터링을 중단했을 경우)
-    // -> 오래된 데이터를 Redis에서 자동으로 제거하여 메모리 리소스 확보
-    private static final long CACHE_EXPIRATION_MINUTES = 10;
+    // 캐시 만료 시간: 세션 종료 전에 만료되면 누적 횟수가 사라지므로 긴 일시정지도 견딜 만큼 길게 설정
+    // (세션 시작/종료 시 직접 삭제하며, 종료하지 않고 방치된 세션의 데이터만 만료로 제거됨)
+    private static final long CACHE_EXPIRATION_HOURS = 24;
 
     // Redis Hash Field Key 정의
     private static final String FIELD_LATEST_STATES = "states";
@@ -123,7 +123,7 @@ public class RealtimeFeedbackService {
             redisTemplate.opsForHash().putAll(redisKey, latestData);
 
             // 만료 시간 설정
-            redisTemplate.expire(redisKey, CACHE_EXPIRATION_MINUTES, TimeUnit.MINUTES);
+            redisTemplate.expire(redisKey, CACHE_EXPIRATION_HOURS, TimeUnit.HOURS);
 
         } catch (Exception e) {
             // Redis 통신 실패는 핵심 로그 저장(RDS)에 영향을 주지 않도록 처리 (관련 클래스: PostureLogService)
